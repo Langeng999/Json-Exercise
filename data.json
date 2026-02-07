@@ -1,0 +1,14 @@
+{
+  "user": [
+    {
+      "id": "4",
+      "name": "Kim Jennie",
+      "gender": "Female"
+    },
+    {
+      "id": "5",
+      "name": "Nita",
+      "gender": "Female"
+    }
+  ]
+}

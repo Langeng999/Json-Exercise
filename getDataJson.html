@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container shadow mt-5 rounded-2 p-5">
+        <a href="add_user.html" class="btn btn-success float-end fw-semibold">+Add User</a>
+        <table class="table table-hover text-center">
+            <thead>
+                <tr class="fs-5 fw-semibold">
+                    <td>ID</td>
+                    <td>Name</td>
+                    <td>Gender</td>
+                    <td>Action</td>
+                </tr>
+            </thead>
+            <tbody id="body">
+                
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+<script>
+    const body = document.getElementById("body")
+    const url = 'http://localhost:3000/user'
+    async function fetchh(){
+        const res = await fetch(url)
+        const data = await res.json()
+        data.map((value, index) => {
+            body.innerHTML += `
+                <tr>
+                    <td>${value.id}</td>
+                    <td>${value.name}</td>
+                    <td>${value.gender}</td>
+                        <td>
+                    <button class="btn btn-outline-danger" onclick="deleteUser('${value.id}')">Delete</button>
+                    <button class="btn btn-outline-warning" onclick="location.href='edit_user.html?id=${value.id}'">Edit</button>
+                </td>
+                </tr>
+
+            `;
+        })
+    }
+    fetchh()
+
+    //delete
+    async function deleteUser(id){
+        const res = await fetch(`${url}/${id}`,{
+            method:'DELETE'
+        })
+        if(res.ok){
+            alert('User Deleted')
+            location.reload()
+        }
+    }
+</script>
